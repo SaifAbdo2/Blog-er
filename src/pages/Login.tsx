@@ -1,5 +1,41 @@
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
+import { useState } from "react"
+import { supabase } from "../supabase/Client"
+
 function Login() {
+
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+
+  const navigate = useNavigate()
+
+
+  async function handleLogin(){
+
+    console.log("Login started")
+
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password
+    })
+
+
+    if(error){
+      console.log("Login error:", error.message)
+      alert(error.message)
+      return
+    }
+
+
+    console.log("Login successful:", data)
+
+    alert("Logged in!")
+
+    navigate("/")
+  }
+
+
   return (
     <main className="min-h-screen flex items-center justify-center bg-gray-100">
 
@@ -9,27 +45,43 @@ function Login() {
           Login
         </h1>
 
+
         <input
           className="border p-3 w-full mb-4"
           placeholder="Email"
+          value={email}
+          onChange={(e)=>setEmail(e.target.value)}
         />
+
 
         <input
           className="border p-3 w-full mb-4"
           placeholder="Password"
           type="password"
+          value={password}
+          onChange={(e)=>setPassword(e.target.value)}
         />
 
-        <button className="bg-blue-600 text-white p-3 w-full rounded">
+
+        <button
+          onClick={handleLogin}
+          className="bg-blue-600 text-white p-3 w-full rounded"
+        >
           Login
         </button>
 
+
         <p className="mt-4 text-center">
-        Don't have an account?{" "}
-         <Link to="/register" className="text-blue-600 font-bold">
-         Sign up here
-         </Link>
+          Don't have an account?{" "}
+          <Link 
+            to="/register"
+            className="text-blue-600 font-bold"
+          >
+            Sign up here
+          </Link>
         </p>
+
+
       </div>
 
     </main>

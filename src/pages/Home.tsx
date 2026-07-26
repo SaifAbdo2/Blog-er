@@ -1,6 +1,56 @@
 import PostCard from '../components/Postcard'
-import { Link } from "react-router-dom"
+import { useNavigate } from "react-router-dom"
+import { useEffect, useState } from "react"
+import { supabase } from "../supabase/Client"
+
 function Home() {
+  const navigate = useNavigate()
+    const [posts, setPosts] = useState<any[]>([])
+
+  async function handleCreatePost(){
+
+  const { data } = await supabase.auth.getSession()
+
+  if(data.session){
+
+    navigate("/create-post")
+
+  }
+  else{
+
+    navigate("/login")
+
+  }
+
+}
+useEffect(() => {
+
+async function getPosts(){
+
+  const { data, error } = await supabase
+    .from("posts")
+    .select("*")
+    .order("created_at", { ascending: false })
+
+
+  if(error){
+
+    console.log("Fetch posts error:", error.message)
+    return
+
+  }
+
+
+  console.log("Posts from database:", data)
+
+  setPosts(data)
+
+}
+
+
+  getPosts()
+
+}, [])
   return (
     <main className="min-h-screen bg-gray-100 p-8">
 
@@ -13,9 +63,12 @@ function Home() {
           Share your thoughts with the world.
         </p>
 
-      <Link to="/login"className="inline-block bg-blue-600 text-white mt-6 px-6 py-3 rounded-lg">
+      <button
+      onClick={handleCreatePost}
+      className="inline-block bg-blue-600 text-white mt-6 px-6 py-3 rounded-lg"
+      >
       Create Post
-      </Link>
+      </button>
       </section>
 
 
@@ -25,26 +78,17 @@ function Home() {
         </h2>
 
         <div className="space-y-6">
-<PostCard
-  title="My First Blog"
-  author="Saif"
-  content="Today I started learning React and it feels amazing."
-  likes={23}
-/>
+{posts.map((post) => (
 
-<PostCard
-  title="Understanding TypeScript"
-  author="Alex"
-  content="Types help us write safer applications."
-  likes={15}
-/>
+  <PostCard
+    key={post.id}
+    title={post.title}
+    author={post.author}
+    content={post.content}
+    likes={0}
+  />
 
-<PostCard
-  title="Building My First Website"
-  author="John"
-  content="Creating a blog platform from scratch."
-  likes={8}
-/>
+))}
         </div>
       </section>
 

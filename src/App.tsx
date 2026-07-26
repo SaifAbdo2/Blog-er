@@ -1,9 +1,9 @@
 import { Routes, Route } from "react-router-dom"
-
+import ProtectedRoute from "./components/ProtectedRoute"
 import Home from "./pages/Home"
 import Login from "./pages/Login"
 import Register from "./pages/Register"
-
+import CreatePost from "./pages/CreatePost"
 import Navbar from "./components/Navbar"
 
 function App() {
@@ -19,6 +19,15 @@ function App() {
         <Route path="/login" element={<Login />} />
 
         <Route path="/register" element={<Register />} />
+
+        <Route
+        path="/create-post"
+        element={
+       <ProtectedRoute>
+       <CreatePost />
+       </ProtectedRoute>
+       }
+       />
 
       </Routes>
 
