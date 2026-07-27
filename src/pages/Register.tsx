@@ -60,14 +60,14 @@ alert("Account created!")
 
 <button
   onClick={handleRegister}
-  className="bg-blue-600 text-white p-3 w-full rounded"
+  className="bg-gray-500 text-white text-medium p-3 w-full rounded"
 >
   Sign Up
 </button>
 
        <p className="mt-4 text-center">
         Already have an account?{" "}
-        <Link to="/login" className="text-blue-600 font-bold">
+        <Link to="/login" className="text-gray-500 font-bold">
          Login here
         </Link>
       </p>

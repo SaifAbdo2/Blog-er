@@ -65,7 +65,7 @@ function Login() {
 
         <button
           onClick={handleLogin}
-          className="bg-blue-600 text-white p-3 w-full rounded"
+          className="bg-gray-500 text-white text-medium p-3 w-full rounded"
         >
           Login
         </button>
@@ -75,7 +75,7 @@ function Login() {
           Don't have an account?{" "}
           <Link 
             to="/register"
-            className="text-blue-600 font-bold"
+            className="text-gray-500 font-bold"
           >
             Sign up here
           </Link>

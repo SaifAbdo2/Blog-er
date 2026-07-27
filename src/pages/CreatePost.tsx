@@ -83,7 +83,7 @@ navigate("/")
 
         <button
           onClick={handleCreatePost}
-          className="bg-blue-600 text-white p-3 w-full rounded"
+          className="bg-gray-500 text-white text-medium p-3 w-full rounded"
         >
           Publish
         </button>

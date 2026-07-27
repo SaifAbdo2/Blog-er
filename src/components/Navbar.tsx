@@ -61,14 +61,14 @@ async function handleLogout(){
   navigate("/")
 }
   return (
-    <nav className="flex items-center justify-between px-8 py-4 bg-blue-600 text-white">
+    <nav className=" fixed top-0 left-0 w-full flex items-center justify-between px-8 py-4 bg-gray-500 text-white z-50">
 
       <h1 className="text-2xl font-bold">
         Blog-er
       </h1>
 
 
-      <div className="flex gap-6 items-center">
+      <div className="flex gap-6 items-center font-medium">
 
         <Link to="/">
           Home

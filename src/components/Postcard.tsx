@@ -17,9 +17,9 @@ type PostCardProps = {
   likeCount: number
   likedByUser: boolean
   onToggleLike: (postId: string) => void
-  comments: Comment[]                              // NEW
-  onAddComment: (postId: string, content: string) => void  // NEW
-  isLoggedIn: boolean                               // NEW
+  comments: Comment[]                              
+  onAddComment: (postId: string, content: string) => void 
+  isLoggedIn: boolean                            
 }
 
 function PostCard({
@@ -114,7 +114,7 @@ function PostCard({
         />
         <button
           onClick={handleSubmitComment}
-          className="bg-blue-600 text-white px-4 py-2 rounded text-sm"
+          className="bg-gray-500 text-white px-4 py-2 rounded text-sm"
         >
           Post
         </button>

@@ -43,7 +43,6 @@ function Home() {
     }
   }
 
-  //Renamed in spirit (still same function) - now loads posts, likes, AND comments
   async function loadHomeData() {
     const { data: postsData, error: postsError } = await supabase
       .from("posts")
@@ -77,7 +76,7 @@ function Home() {
 
     setPosts(postsData ?? [])
     setLikes(likesData ?? [])
-    setComments(commentsData ?? []) // NEW
+    setComments(commentsData ?? [])
   }
 
 async function toggleLike(postId: string) {
@@ -181,7 +180,7 @@ async function toggleLike(postId: string) {
   }, [])
 
   return (
-    <main className="min-h-screen bg-gray-100 p-8">
+    <main className="min-h-screen bg-gray-100 p-8 pt-24">
 
       <section className="text-center">
         <h1 className="text-5xl font-bold">
@@ -194,7 +193,7 @@ async function toggleLike(postId: string) {
 
         <button
           onClick={handleCreatePost}
-          className="inline-block bg-blue-600 text-white mt-6 px-6 py-3 rounded-lg"
+          className="inline-block bg-gray-500 text-white text-medium mt-6 px-6 py-3 rounded-lg"
         >
           Create Post
         </button>
