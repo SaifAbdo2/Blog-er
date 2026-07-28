@@ -93,7 +93,7 @@ function PostCard({
             className="bg-gray-50 rounded-lg px-3 py-2 border border-gray-100"
            >
            <p className="text-sm font-semibold text-black">
-              {comment.author.split("@")[0]}
+              {comment.author}
            </p>
            <p className="text-sm text-gray-600 mt-0.5">
               {comment.content}

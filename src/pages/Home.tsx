@@ -144,9 +144,9 @@ async function toggleLike(postId: string) {
     // Get the current user's display name (falls back to email, then "Anonymous")
     const { data: userData } = await supabase.auth.getUser()
     const authorName =
-      userData.user?.user_metadata?.full_name ??
-      userData.user?.email ??
-      "Anonymous"
+    userData.user?.user_metadata?.username ??
+    userData.user?.email?.split("@")[0] ??
+    "Anonymous"
 
     const { error } = await supabase
       .from("comments")
@@ -204,7 +204,7 @@ async function toggleLike(postId: string) {
           Latest Posts
         </h2>
 
-        <div className="space-y-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
           {posts.map((post) => {
             const postLikes = likes.filter((like) => like.post_id === post.id)
             const likedByUser = currentUserId

@@ -1,4 +1,5 @@
 import { Link, useNavigate } from "react-router-dom"
+import type { SyntheticEvent } from "react"
 import { useState } from "react"
 import { supabase } from "../supabase/Client"
 
@@ -6,34 +7,41 @@ function Login() {
 
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const [error, setError] = useState("")
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const navigate = useNavigate()
+  
 
+ async function handleLogin(e: SyntheticEvent<HTMLFormElement>) {
+  e.preventDefault()
 
-  async function handleLogin(){
+  setError("")
 
-    console.log("Login started")
-
-
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password
-    })
-
-
-    if(error){
-      console.log("Login error:", error.message)
-      alert(error.message)
-      return
-    }
-
-
-    console.log("Login successful:", data)
-
-    alert("Logged in!")
-
-    navigate("/")
+  if (!email.trim() || !password.trim()) {
+    setError("Please enter your email and password.")
+    return
   }
+
+  setIsSubmitting(true)
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: email.trim(),
+    password
+  })
+
+  if (error) {
+    setError(error.message)
+    setIsSubmitting(false)
+    return
+  }
+
+  console.log("Login successful:", data)
+
+  setIsSubmitting(false)
+
+  navigate("/")
+}
 
 
   return (
@@ -45,7 +53,7 @@ function Login() {
           Login
         </h1>
 
-
+     <form onSubmit={handleLogin}>
         <input
           className="border p-3 w-full mb-4"
           placeholder="Email"
@@ -62,14 +70,20 @@ function Login() {
           onChange={(e)=>setPassword(e.target.value)}
         />
 
+        {error && (
+        <p className="text-red-500 text-sm mb-4 text-center">
+        {error}
+        </p>
+        )}
 
-        <button
-          onClick={handleLogin}
-          className="bg-gray-500 text-white text-medium p-3 w-full rounded"
-        >
-          Login
-        </button>
-
+    <button
+    type="submit"
+    disabled={isSubmitting}
+    className="bg-gray-500 text-white p-3 w-full rounded-lg hover:bg-gray-600 transition disabled:opacity-50 disabled:cursor-not-allowed"
+     >
+     {isSubmitting ? "Logging in..." : "Login"}
+    </button>
+    </form>
 
         <p className="mt-4 text-center">
           Don't have an account?{" "}
